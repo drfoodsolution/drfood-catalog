@@ -189,14 +189,14 @@
           <div class="action-group">
             <button class="tool-btn" id="thumbButton" title="전체 페이지 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>전체 페이지</button>
             <button class="tool-btn" id="shareButton" title="현재 페이지 주소 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 13.5 6.6 4m0-11-6.6 4"/></svg>공유</button>
-            <a class="tool-btn primary" id="pdfButton" href="catalog.pdf" download="디알푸드솔루션_회사카탈로그_2026.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>PDF 다운로드</a>
+            <a class="tool-btn primary" id="pdfButton" href="catalog.pdf?v=20261229-final" download="디알푸드솔루션_회사카탈로그_2026.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>PDF 다운로드</a>
           </div>
         </div>
         <div class="stage" aria-label="책장을 넘길 수 있는 카탈로그">
           <button class="navcircle" id="prevButton" title="이전 페이지 (왼쪽 방향키)" aria-label="이전 페이지"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
           <div class="book" id="book">
             <div class="page left empty" id="pageLeft" title="클릭해 페이지 확대"><img id="leftImage" alt="" /></div>
-            <div class="page right" id="pageRight" title="클릭해 페이지 확대"><img id="rightImage" src="assets/pages/p01.jpg" alt="디알푸드솔루션 카탈로그 표지" fetchpriority="high" /></div>
+            <div class="page right" id="pageRight" title="클릭해 페이지 확대"><img id="rightImage" src="assets/pages/p01.jpg?v=20261229-final" alt="디알푸드솔루션 카탈로그 표지" fetchpriority="high" /></div>
             <div class="flipper" id="flipper" aria-hidden="true"><div class="flip-face flip-front"><img id="flipFront" alt="" /></div><div class="flip-face flip-back"><img id="flipBack" alt="" /></div></div>
           </div>
           <button class="navcircle" id="nextButton" title="다음 페이지 (오른쪽 방향키)" aria-label="다음 페이지"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
@@ -224,8 +224,8 @@
       const pageLabels=['표지','목차·회사 소개','회사 전경','사업 영역과 연혁','인증 및 제조 인프라','볶음·구이류 소개','볶음·구이류 제품','탕·찌개·어묵류 소개','탕·찌개·어묵류 제품','기타식품류 소개','기타식품류 제품','해물 소분류','소스 개발','OEM·ODM','주요 거래처','회사 연락처'];
       const el=id=>document.getElementById(id);
       const isMobile=()=>window.matchMedia('(max-width:790px)').matches;
-      const asset=p=>`assets/pages/p${String(p).padStart(2,'0')}.jpg`;
-      const thumb=p=>`assets/thumbs/t${String(p).padStart(2,'0')}.jpg`;
+      const asset=p=>`assets/pages/p${String(p).padStart(2,'0')}.jpg?v=20261229-final`;
+      const thumb=p=>`assets/thumbs/t${String(p).padStart(2,'0')}.jpg?v=20261229-final`;
       const pagePairs=[[null,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,null]];
       let spread=0, mobilePage=1, lastMobile=isMobile(), running=false, zoomPage=1, zoomScale=1, touchStart=null, toastTimer;
       function currentPage(){return isMobile()?mobilePage:(pagePairs[spread][0]||pagePairs[spread][1]);}
